@@ -14,6 +14,14 @@ To run the clirad-lw that is based on the new k-distribution model, use the [run
  'tsfc': 294}
 ```
 
+Then, do the following:
+
+```
+import climatools.cliradlw.setup as setup
+import climatools.cliradlw.pipeline as pipeline
+
+fproc = pipeline.run_fortran(param=param, setup=setup)
+```
 
 [run_cliradlw.ipynb]:../tree/develop/climatools/notebooks/run_cliradlw.ipynb
 

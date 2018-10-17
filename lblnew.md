@@ -13,13 +13,69 @@ The results produced by lblnew-bestfit are the fluxes and cooling rates at each 
 ## How to run lblnew-bestfit?  
 lblnew-bestfit is written in Fortran.  After obtaining the source code, the input parameter values can be edited in the main program, then it can be compiled and run.  Alternatively, climatools can be used to define and pass input parameter values to run lblnew-bestfit.
 
-
-
 #### Setting up climatools to run lblnew-bestfit  
 In order to use climatools to run lblnew-bestfit, it first needs to know where the source code for lblnew-bestfit is and where you intend to run lblnew-bestfit and save its output files:
 
-#### Running lblnew-bestfit with climatools
+1. Suppose your lblnew-bestfit source code is in the `~/lblnew-bestfit` directory, then you need to edit the file [climatools/climatools/lblnew/setup_bestfit.py] such that `DIR_SRC = '~/lblnew-bestfit/'`.
 
+2. If you choose `'~/lblnew_runs'` to be the directory under which to make lblnew-bestfit runs and save their output files, then you need to edit the file [climatools/climatools/lblnew/pipeline.py] such that, inside the function `get_dir_case`, `dir_case` is set to
+   ```
+   dir_case = os.path.join(
+     '~/lblnew_runs',                                                  
+     setup.get_dir_from_param(param)) 
+   ```
+   This will be the directory under which a sub-directory will be automatically created for each clirad-lw run, whose path will indicate the input parameter values of the run.
+
+
+#### Running lblnew-bestfit with climatools  
+Once climatools has been set up, you can use it to run lblnew-bestfit.
+1. First, import the following modules:  
+```
+import climatools.lblnew.setup_bestfit as setup_bestfit
+import climatools.lblnew.pipeline as pipeline
+```
+
+2. Specify the input parameter values for your runs, in the form of list of 
+ dictionaries. For example:
+   ```
+   params = [{'commitnumber': 'a22ab94',
+             'band': '7',
+             'molecule': 'n2o', 'conc': 3.2e-7,
+             'vmin': 1215, 'vmax': 1380, 'dv': .05, 'nv': 20,
+             'ref_pts': [(50, 250)],
+             'ng_refs': [5],
+             'ng_adju': [0],
+             'klin': 2.22e-20,
+             'option_wgt_k': 1,
+             'wgt': [(.6, .7, .7, .8, 1)],
+             'w_diffuse': [(1.66, 1.66, 1.66, 1.66, 1.66)],
+             'option_wgt_flux': 1,
+             'atmpro': 'mls', 'tsfc': 294,
+             'option_compute_btable': 0,
+             'option_compute_ktable': 0}]
+   ```
+   Each dictionary in the list represents a run.  This example would just make one run: n2o in band 7.  A detailed description of all the input parameters is in the main comment section of lblnew-bestfit's main program. `commitnumber`  can be anything of your choosing, a label for the run.  I usually set it to the commit id that the HEAD of my git repository for lblnew-bestfit is currently pointing to.  
+
+3. Start the runs.
+   The lblnew-bestfit calculations are computationally expensive and time consuming, so if you are on a cluster where running such programs on the head node  is prohibited, beware.  On the cluster I'm working on, `bsub` command is available, so I use these to run each of the runs defined in the above list in parallel on the computing nodes.
+   ```
+   pipeline.pipeline_fortran_bsub(params=params, setup=setup_bestfit)
+   ```  
+   Check the status of the submitted runs with:
+   ```
+   !bjobs
+   ```
+   Once all the runs have completed, you can do the following to run the analysis and to automatically commit the analysis notebooks to the analysis git repository:
+   ```
+   gprocs = pipeline.pipeline_ipynb2git(params=params, setup=setup_bestfit)
+   ```
+   where `gprocs` is a list of `subprocess.Popen()` objects, one for the git-commit of each run defined in `params`.
+
+   If you want to make the runs on the head node, or on your local machine, you can do the following to run lblnew-bestfit, then the analysis and then the git-commit:
+   ```
+   gprocs = pipeline.pipeline_fortran2ipynb2git(params=params, setup=setup_bestfit)
+   ```
+   where `gprocs` is a list of `subprocess.Popen()` objects, one for the git-commit of each run defined in `params`. 
 
 You might find the workflow in the [run_lblnew-bestfit.ipynb] notebook useful.
 

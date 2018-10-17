@@ -54,6 +54,7 @@ summer atmosphere, for spectral bands 6, 7, 10 and 11.  h2o and o3's concentrati
    print(out.decode('utf-8'))
    print(err.decode('utf-8'))
    ```
+You might find it useful to use the workflow in the [run_cliradlw.ipynb] notebook.
 
 
 

@@ -16,7 +16,9 @@ lblnew-bestfit is written in Fortran.  After obtaining the source code, the inpu
 
 
 #### Setting up climatools to run lblnew-bestfit  
-In order to use climatools to run clirad-lw, it first needs to know where the source code for clirad-lw is and where you intend to run clirad-lw and save its output files:
+In order to use climatools to run lblnew-bestfit, it first needs to know where the source code for lblnew-bestfit is and where you intend to run lblnew-bestfit and save its output files:
+
+#### Running lblnew-bestfit with climatools
 
 
 You might find the workflow in the [run_lblnew-bestfit.ipynb] notebook useful.
@@ -27,7 +29,19 @@ lblnew-overlap is the version of lblnew that runs for one or more gases within a
 
 The results produced by lblnew-overlap are the fluxes and cooling rates at each atmosphere level/layer, at each diffusivity (for the k-distribution results).
 
-lblnew-overlap can be run from climatools using the [run_lblnew-overlap.ipynb] notebook.
+## How to run lblnew-overlap?  
+
+
+#### Setting up climatools to run lblnew-overlap  
+
+#### Running lblnew-overlap with climatools
+
+You might find it useful to use the workflow in the [run_lblnew-overlap.ipynb] notebook.
+
+
+
+
+
 
 [run_lblnew-bestfit.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-bestfit.ipynb
 [run_lblnew-overlap.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-overlap.ipynb

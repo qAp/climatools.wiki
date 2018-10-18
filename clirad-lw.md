@@ -59,7 +59,7 @@ You might find it useful to use the workflow in the [run_cliradlw.ipynb] noteboo
 
 
 ## How to update model parameters?  
-To change, or update, the k-distribution model parameters in clirad-lw, run the [get_kdist_bestfits_F77.ipynb] and [get_kdist_ktable_F77.ipynb] notebooks.
+To change, or update, the k-distribution model parameters in clirad-lw, run the [get_kdist_bestfits_F77.ipynb] (to update the hyperparameters) and [get_kdist_ktable_F77.ipynb] notebooks (to update the parameters, or k-tables).
 
 
 

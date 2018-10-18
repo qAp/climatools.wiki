@@ -67,7 +67,7 @@ The former notebook updates the hyperparameters of the k-distribution model, whi
 
 
 
-[run_cliradlw.ipynb]:../../tree/develop/climatools/notebooks/run_cliradlw.ipynb
+[run_cliradlw.ipynb]:../tree/develop/climatools/notebooks/run_cliradlw.ipynb
 [climatools/climatools/cliradlw/setup.py]:../tree/develop/climatools/cliradlw/setup.py
 [climatools/climatools/cliradlw/pipeline.py]:../tree/develop/climatools/cliradlw/pipeline.py
 [get_kdist_bestfits_F77.ipynb]:../tree/develop/climatools/notebooks/get_kdist_bestfits_F77.ipynb

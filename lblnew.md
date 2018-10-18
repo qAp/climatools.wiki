@@ -145,12 +145,17 @@ import climatools.lblnew.pipeline as pipeline
 
 You might find it useful to use the workflow in the [run_lblnew-overlap.ipynb] notebook.
 
+#### How to update k-distribution model's hyperparameters?  
+To have lblnew-overlap use the bestfit hyperparameters saved in [climatools/lblnew/bestfit_params.py], run the [climatools/notebooks/kdist_param_to_F77.ipynb] notebook.  
+
 
 
 
 [climatools/climatools/lblnew/setup_bestfit.py]:../tree/develop/climatools/lblnew/setup_bestfit.py
 [climatools/climatools/lblnew/setup_overlap.py]:../tree/develop/climatools/lblnew/setup_overlap.py
 [climatools/climatools/lblnew/pipeline.py]:../tree/develop/climatools/lblnew/pipeline.py
+[climatools/lblnew/bestfit_params.py]:../tree/develop/climatools/lblnew/bestfit_params.py
 
 [run_lblnew-bestfit.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-bestfit.ipynb
 [run_lblnew-overlap.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-overlap.ipynb
+[climatools/notebooks/kdist_param_to_F77.ipynb]:../tree/develop/climatools/notebooks/kdist_param_to_F77.ipynb

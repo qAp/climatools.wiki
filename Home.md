@@ -5,4 +5,4 @@ Welcome to the climatools wiki!
 
 [CLIRAD-LW]
 
-[CLIRAD-LW]:../clirad-lw
+[CLIRAD-LW]:./clirad-lw

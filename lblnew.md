@@ -86,11 +86,62 @@ lblnew-overlap is the version of lblnew that runs for one or more gases within a
 The results produced by lblnew-overlap are the fluxes and cooling rates at each atmosphere level/layer, at each diffusivity (for the k-distribution results).
 
 ## How to run lblnew-overlap?  
-
+lblnew-overlap is written in Fortran.  After obtaining the source code, the input parameter values can be edited in the main program, then it can be compiled and run.  Alternatively, climatools can be used to define and pass input parameter values to run lblnew-overlap.
 
 #### Setting up climatools to run lblnew-overlap  
+In order to use climatools to run lblnew-overlap, it first needs to know where the source code for lblnew-overlap is and where you intend to run lblnew-overlap and save its output files:
 
-#### Running lblnew-overlap with climatools
+1. Suppose your lblnew-overlap source code is in the `~/lblnew-overlap` directory, then you need to edit the file [climatools/climatools/lblnew/setup_overlap.py] such that `DIR_SRC = '~/lblnew-overlap/'`.
+
+2. If you choose `'~/lblnew_runs'` to be the directory under which to make lblnew-overlap runs and save their output files, then you need to edit the file [climatools/climatools/lblnew/pipeline.py] such that, inside the function `get_dir_case`, `dir_case` is set to
+   ```
+   dir_case = os.path.join(
+     '~/lblnew_runs',                                                  
+     setup.get_dir_from_param(param)) 
+   ```
+   This will be the directory under which a sub-directory will be automatically created for each clirad-lw run, whose path will indicate the input parameter values of the run.  **Note**: Because pipeline.py is shared between lblnew-bestfit and lblnew-overlap, this directory is the same.
+
+#### Running lblnew-overlap with climatools  
+Once climatools has been set up, you can use it to run lblnew-overlap.
+1. First, import the following modules:  
+```
+import climatools.lblnew.setup_overlap as setup_overlap
+import climatools.lblnew.pipeline as pipeline
+```
+
+2. Specify the input parameter values for your runs, in the form of list of 
+ dictionaries. For example:
+   ```
+   params = [{'atmpro': 'mls',
+              'band': '3a',
+              'commitnumber': 'a22ab94',
+              'dv': 0.05,
+              'molecule': {'co2': 0.0008, 'h2o': 'atmpro', 'n2o': 3.2e-07},
+              'nv': 20,
+              'tsfc': 294}]
+   ```
+   Each dictionary in the list represents a run.  This example would just make one run: co2+h2o+n2o in band 3a.  A detailed description of all the input parameters is in the main comment section of lblnew-overlap's main program. `commitnumber`  can be anything of your choosing, a label for the run.  I usually set it to the commit id that the HEAD of my git repository for lblnew-overlap is currently pointing to.  
+
+3. Start the runs.
+   The lblnew-overlap calculations are computationally expensive and time consuming, so if you are on a cluster where running such programs on the head node  is prohibited, beware.  On the cluster I'm working on, the `bsub` command is available, so I use this to run each of the runs defined in the above list in parallel on the computing nodes.
+   ```
+   pipeline.pipeline_fortran_bsub(params=params, setup=setup_overlap)
+   ```  
+   Check the status of the submitted runs with:
+   ```
+   !bjobs
+   ```
+   Once all the runs have completed, you can do the following to run the analysis and to automatically commit the analysis notebooks to the analysis git repository:
+   ```
+   gprocs = pipeline.pipeline_ipynb2git(params=params, setup=setup_overlap)
+   ```
+   where `gprocs` is a list of `subprocess.Popen()` objects, one for the git-commit of each run defined in `params`.
+
+   If you want to make the runs on the head node, or on your local machine, you can do the following to run lblnew-overlap, then the analysis and then the git-commit:
+   ```
+   gprocs = pipeline.pipeline_fortran2ipynb2git(params=params, setup=setup_overlap)
+   ```
+   where `gprocs` is a list of `subprocess.Popen()` objects, one for the git-commit of each run defined in `params`. 
 
 You might find it useful to use the workflow in the [run_lblnew-overlap.ipynb] notebook.
 

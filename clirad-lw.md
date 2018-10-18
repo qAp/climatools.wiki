@@ -47,7 +47,7 @@ summer atmosphere, for spectral bands 6, 7, 10 and 11.  h2o and o3's concentrati
    where `fproc` is a `subprocess.Popen()` object.
 
 4. Check how the run ended:
-   If `fproc.poll()` return 0, then chances are that the run finished successfully.  Otherwise, you can look at the standard error and output from the subprocess:
+   If `fproc.poll()` returns 0, then chances are that the run finished successfully.  Otherwise, you can look at the standard error and output from the subprocess:
    ```
    out, err = fproc.communicate()
    print(out.decode('utf-8'))
@@ -58,9 +58,14 @@ You might find it useful to use the workflow in the [run_cliradlw.ipynb] noteboo
 
 
 
+## How to update model parameters?  
+To change, or update, the k-distribution model parameters in clirad-lw, run the [get_kdist_bestfits_F77.ipynb] and [get_kdist_ktable_F77.ipynb] notebooks.
+
 
 
 [run_cliradlw.ipynb]:../../tree/develop/climatools/notebooks/run_cliradlw.ipynb
 [climatools/climatools/cliradlw/setup.py]:../tree/develop/climatools/cliradlw/setup.py
 [climatools/climatools/cliradlw/pipeline.py]:../tree/develop/climatools/cliradlw/pipeline.py
+[get_kdist_bestfits_F77.ipynb]:../tree/develop/climatools/notebooks/get_kdist_bestfits_F77.ipynb
+[get_kdist_ktable_F77.ipynb]:../tree/develop/climatools/notebooks/get_kdist_ktable_F77.ipynb
 

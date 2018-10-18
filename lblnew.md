@@ -148,7 +148,9 @@ You might find it useful to use the workflow in the [run_lblnew-overlap.ipynb] n
 
 
 
-
+[climatools/climatools/lblnew/setup_bestfit.py]:../tree/develop/climatools/lblnew/setup_bestfit.py
+[climatools/climatools/lblnew/setup_overlap.py]:../tree/develop/climatools/lblnew/setup_overlap.py
+[climatools/climatools/lblnew/pipeline.py]:../tree/develop/climatools/lblnew/pipeline.py
 
 [run_lblnew-bestfit.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-bestfit.ipynb
 [run_lblnew-overlap.ipynb]:../tree/develop/climatools/notebooks/run_lblnew-overlap.ipynb

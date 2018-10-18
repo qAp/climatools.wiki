@@ -1,6 +1,5 @@
 # CLIRAD-LW
 
-
 ## How to run clirad-lw?  
 clirad-lw is written in Fortran.  After obtaining the source code, the input parameter values can be edited in the main program, then it can be compiled and run.  Alternatively, climatools can be used to define and pass input parameter values to run clirad-lw.  
 

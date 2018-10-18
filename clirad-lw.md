@@ -59,7 +59,11 @@ You might find it useful to use the workflow in the [run_cliradlw.ipynb] noteboo
 
 
 ## How to update model parameters?  
-To change, or update, the k-distribution model parameters in clirad-lw, run the [get_kdist_bestfits_F77.ipynb] (to update the hyperparameters) and [get_kdist_ktable_F77.ipynb] notebooks (to update the parameters, or k-tables).
+To change, or update, the k-distribution model parameters in clirad-lw, run both the [get_kdist_bestfits_F77.ipynb] and [get_kdist_ktable_F77.ipynb] notebook.
+
+*Details*  
+The former notebook updates the hyperparameters of the k-distribution model, while the latter updates the parameters (the k-tables).  The update uses the bestfit hyperparameters saved at [climatools/lblnew/bestfit_params.py] and looks for where lblnew-bestfit runs for these took place.  It then loads these lblnew-bestfit runs' k-tables, writes them as valid Fortran into clirad-lw's source code.  
+
 
 
 
